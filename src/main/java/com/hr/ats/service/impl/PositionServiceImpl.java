@@ -8,8 +8,8 @@ import com.hr.ats.dto.PositionExcelDTO;
 import com.hr.ats.entity.Position;
 import com.hr.ats.repository.PositionRepository;
 import com.hr.ats.service.PositionService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -27,12 +27,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class PositionServiceImpl implements PositionService {
 
+    private static final Logger log = LoggerFactory.getLogger(PositionServiceImpl.class);
+
     private final PositionRepository positionRepository;
+
+    public PositionServiceImpl(PositionRepository positionRepository) {
+        this.positionRepository = positionRepository;
+    }
 
     @Override
     public Page<Position> listPositions(String keyword, String status, Pageable pageable) {

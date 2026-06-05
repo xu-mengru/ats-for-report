@@ -6,15 +6,17 @@ import com.alibaba.excel.exception.ExcelDataConvertException;
 import com.hr.ats.dto.PositionExcelDTO;
 import com.hr.ats.entity.Position;
 import com.hr.ats.repository.PositionRepository;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-@Slf4j
 public class PositionExcelListener implements ReadListener<PositionExcelDTO> {
+
+    private static final Logger log = LoggerFactory.getLogger(PositionExcelListener.class);
 
     private final PositionRepository positionRepository;
     private int successCount = 0;

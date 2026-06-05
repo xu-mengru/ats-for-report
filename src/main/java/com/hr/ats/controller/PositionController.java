@@ -6,7 +6,6 @@ import com.hr.ats.dto.PositionDTO;
 import com.hr.ats.dto.PositionExcelDTO;
 import com.hr.ats.entity.Position;
 import com.hr.ats.service.PositionService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -27,10 +26,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/positions")
-@RequiredArgsConstructor
 public class PositionController {
 
     private final PositionService positionService;
+
+    public PositionController(PositionService positionService) {
+        this.positionService = positionService;
+    }
 
     /**
      * 分页查询岗位列表

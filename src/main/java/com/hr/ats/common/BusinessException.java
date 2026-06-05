@@ -1,8 +1,5 @@
 package com.hr.ats.common;
 
-import lombok.Getter;
-
-@Getter
 public class BusinessException extends RuntimeException {
 
     private final int code;
@@ -16,4 +13,6 @@ public class BusinessException extends RuntimeException {
         super(message);
         this.code = ResultCode.INTERNAL_ERROR;
     }
+
+    public int getCode() { return code; }
 }
